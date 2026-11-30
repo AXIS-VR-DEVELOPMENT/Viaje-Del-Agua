@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: New Material 1
+  m_Name: UIDisapearMaterail
   m_Shader: {fileID: 4800000, guid: b517ba07f2ce0764684fb40495c0de60, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
