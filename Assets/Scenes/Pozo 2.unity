@@ -2371,7 +2371,7 @@ MonoBehaviour:
     lockX: 0
     lockY: 1
     lockZ: 0
-  - positionToGo: {x: -40.5, y: -563.9, z: 109.9}
+  - positionToGo: {x: -50, y: -552.1, z: 109.9}
     timeToStay: 0
     lookToTarget: 1
     targetToLook: 0
@@ -4781,7 +4781,7 @@ MonoBehaviour:
     lockX: 0
     lockY: 0
     lockZ: 0
-  - positionToGo: {x: -40.5, y: -696.8, z: 153.4}
+  - positionToGo: {x: -69.1, y: -748.3, z: 153.4}
     timeToStay: 0
     lookToTarget: 0
     targetToLook: 0
