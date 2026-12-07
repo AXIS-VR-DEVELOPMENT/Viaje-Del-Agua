@@ -1,17 +1,19 @@
 using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class HUDController : MonoBehaviour
 {
 
     public float cameraFov=45f;
+    public float maxDistance=10f;
     public Transform CameraTransform;
     
     public Camera cameraVR;
 
     public Image analisys;
-    public Transform testObjectToSee;
+    private Transform[] _objectsToSee;
 
     private Renderer objectRenderer;
 
@@ -21,16 +23,14 @@ public class HUDController : MonoBehaviour
 
     private void Awake()
     {
-        objectRenderer = testObjectToSee.GetComponentInChildren<Renderer>();
+        GameObject[] pivotGameObjects=GameObject.FindGameObjectsWithTag("Scannable");
+        _objectsToSee = Array.ConvertAll(pivotGameObjects,go=>go.transform);
         analisysTransform = analisys.rectTransform;
         canvasTransform = analisys.canvas.GetComponent<RectTransform>();
     }
     void Update()
     {
-        if (IsObjectOnFieldRange(testObjectToSee))
-        {
-            AnalizarEnLentes(objectRenderer);
-        }    
+       DetectObjectInRange();
     }
     private Vector3[] esquinas = new Vector3[8];
     public bool IsObjectOnFieldRange(Transform objectToSee)
@@ -39,8 +39,8 @@ public class HUDController : MonoBehaviour
         Vector3 direction = (objectTransform.position - CameraTransform.position);
         Vector3 normalDirection = direction.normalized;
         float angle = Vector3.Angle(CameraTransform.forward,normalDirection);
-
-        if (angle <= cameraFov)
+        float distance=Vector3.Distance(objectToSee.position,CameraTransform.position);
+        if (angle <= cameraFov && distance<maxDistance)
         {
             Debug.DrawRay(CameraTransform.position, direction, Color.green);
             return true;
@@ -52,6 +52,10 @@ public class HUDController : MonoBehaviour
 
     void AnalizarEnLentes(Renderer objetoRenderer)
     {
+        if (analisys.enabled == false)
+        {
+            analisys.enabled=true;
+        }
         Bounds b = objetoRenderer.bounds;
         Vector3 min = b.min;
         Vector3 max = b.max;
@@ -126,5 +130,27 @@ public class HUDController : MonoBehaviour
 
 
         Debug.Log($"Zona: {zonaVertical}-{zonaHorizontal} ({centro.x:F2}, {centro.y:F2}) | Ocupa: {porcentajeLente:F1}% de los lentes");
+    }
+
+    private void DetectObjectInRange()
+    {
+        bool isAnyObjectInSight=false;
+        foreach(var objectTransform in _objectsToSee)
+        {
+            if (IsObjectOnFieldRange(objectTransform))
+            {
+                isAnyObjectInSight=true;
+                objectRenderer=objectTransform.GetComponent<Renderer>();
+                break;
+            }
+        }
+
+        if (!isAnyObjectInSight)
+        {
+            analisys.enabled=false;
+            return;
+        }
+
+        AnalizarEnLentes(objectRenderer);
     }
 }
